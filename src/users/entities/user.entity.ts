@@ -1,16 +1,19 @@
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+
+@Entity('user')
 export class User {
-  // Identificador único del usuario
+  @PrimaryGeneratedColumn()
   id: number;
 
-  // Nombre completo del usuario
+  @Column({ type: 'varchar', length: 100 })
   nombre: string;
 
-  // Email del usuario (se usará para login)
+  @Column({ type: 'varchar', length: 100, unique: true })
   email: string;
 
-  // Contraseña HASHEADA (NUNCA guardar texto plano)
+  @Column({ type: 'varchar', length: 255 })
   password: string;
 
-  // Fecha de creación del usuario
+  @CreateDateColumn()
   createdAt: Date;
 }

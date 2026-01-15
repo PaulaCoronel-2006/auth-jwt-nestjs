@@ -3,6 +3,8 @@
  * Sin usar .env - Simulación de producción
  */
 
+import { User } from "src/users/entities/user.entity";
+
 export const databaseConfig = {
   // Conexión MySQL en Laragon
   type: 'mysql',
@@ -11,7 +13,7 @@ export const databaseConfig = {
   username: 'root',         // Usuario por defecto en Laragon
   password: '',             // Sin contraseña por defecto
   database: 'auth_taller',  // Nombre de la BD que crearás
-  entities: ['src/**/*.entity.ts'],
+  entities: [User],
   synchronize: true,        // Crea tablas automáticamente
   logging: true,            // Muestra queries en consola
 };

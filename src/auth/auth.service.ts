@@ -12,19 +12,19 @@ import * as bcrypt from 'bcrypt';
 @Injectable()
 export class AuthService {
   constructor(
-    private usersService: UsersService,
-    private jwtService: JwtService,
+    private readonly usersService: UsersService,
+    private readonly jwtService: JwtService,
   ) {}
 
   async register(registerDto: RegisterDto) {
-    const existingUser = this.usersService.findByEmail(registerDto.email);
+    const existingUser = await this.usersService.findByEmail(registerDto.email);
     if (existingUser) {
       throw new ConflictException('El email ya está registrado');
     }
 
     const hashedPassword = await bcrypt.hash(registerDto.password, 10);
 
-    const newUser = this.usersService.create({
+    const newUser = await this.usersService.create({
       ...registerDto,
       password: hashedPassword,
     });
@@ -37,7 +37,7 @@ export class AuthService {
   }
 
   async login(loginDto: LoginDto) {
-    const user = this.usersService.findByEmail(loginDto.email);
+    const user = await this.usersService.findByEmail(loginDto.email);
     if (!user) {
       throw new UnauthorizedException('Credenciales inválidas');
     }
@@ -68,8 +68,8 @@ export class AuthService {
     };
   }
 
-  getProfile(userId: number) {
-    const user = this.usersService.findById(userId);
+  async getProfile(userId: number) {
+    const user = await this.usersService.findById(userId);
     if (!user) {
       throw new UnauthorizedException('Usuario no encontrado');
     }
